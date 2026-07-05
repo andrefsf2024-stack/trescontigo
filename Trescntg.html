@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três Contigo</title>
+
+<style>
+body{
+    margin:0;
+    background:#181818;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#202020;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#ff4444;
+    font-size:32px;
+    font-weight:bold;
+}
+
+input[type=text]{
+    width:40%;
+    padding:10px;
+    border-radius:20px;
+    border:none;
+}
+
+main{
+    padding:20px;
+}
+
+.upload{
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#252525;
+    border-radius:10px;
+    padding:10px;
+}
+
+video{
+    width:100%;
+    border-radius:10px;
+}
+
+button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo"> XXXTrês Contigo</div>
+<input type="text" placeholder="Pesquisar vídeos">
+</header>
+
+<main>
+
+<div class="upload">
+<input type="file" id="upload" accept="video/*" multiple>
+</div>
+
+<div class="grid" id="videos"></div>
+
+</main>
+
+<script>
+const upload=document.getElementById("upload");
+const videos=document.getElementById("videos");
+
+upload.onchange=()=>{
+
+    videos.innerHTML="";
+
+    [...upload.files].forEach(file=>{
+
+        let card=document.createElement("div");
+        card.className="card";
+
+        let video=document.createElement("video");
+        video.src=URL.createObjectURL(file);
+        video.controls=true;
+
+        let like=document.createElement("button");
+        like.innerText="👍 Gostei";
+
+        card.appendChild(video);
+        card.appendChild(like);
+
+        videos.appendChild(card);
+
+    });
+
+};
+</script>
+
+</body>
+</html>
